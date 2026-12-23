@@ -83,6 +83,8 @@ docker build -t sber-conversion-api .
 docker run --rm -p 8000:8000 sber-conversion-api
 ```
 
+The image installs only the inference dependencies; Jupyter and plotting libraries are kept in a separate requirements file.
+
 ## API endpoints
 
 | Method | Path | Purpose |
@@ -104,18 +106,24 @@ Tests cover service endpoints, a real inference request using the saved model, a
 ## Repository structure
 
 ```text
-final.ipynb            EDA, feature engineering, training, and evaluation
-app.py                 FastAPI inference service
-sber_model.pkl         Serialized preprocessing and XGBoost pipeline
-requirements.txt      Runtime and notebook dependencies
-requirements-dev.txt  Test dependencies
-tests/test_api.py     API integration and validation tests
-Dockerfile            Containerized inference service
+final.ipynb                   EDA, feature engineering, training, and evaluation
+app.py                        FastAPI inference service
+sber_model.pkl                Serialized preprocessing and XGBoost pipeline
+requirements.txt             Runtime dependencies
+requirements-notebook.txt    Training and analysis dependencies
+requirements-dev.txt         Test dependencies
+tests/test_api.py            API integration and validation tests
+Dockerfile                   Containerized inference service
 ```
 
 ## Reproduce training
 
-The source data is not stored in this repository. Place `ga_sessions.pkl` and `ga_hits.pkl` in the repository root, then run `final.ipynb` sequentially.
+The source data is not stored in this repository. Place `ga_sessions.pkl` and `ga_hits.pkl` in the repository root, install the notebook dependencies, and run `final.ipynb` sequentially.
+
+```bash
+pip install -r requirements-notebook.txt
+jupyter notebook final.ipynb
+```
 
 Only load pickled model artifacts from trusted sources.
 
