@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local source data
+ga_sessions.pkl
+ga_hits.pkl
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
